@@ -1,0 +1,148 @@
+import { format, subDays } from "date-fns";
+
+export interface OverageRecord {
+  id: string;
+  county: string;
+  caseNumber: string;
+  originalOwner: string;
+  propertyAddress: string;
+  saleDate: string;
+  saleAmount: number;
+  openingBid: number;
+  estimatedOverage: number;
+  status: "New" | "Processing" | "Claimed" | "Uncollectible";
+  probability: "High" | "Medium" | "Low";
+}
+
+export const MOCK_OVERAGES: OverageRecord[] = [
+  {
+    id: "OV-2024-001",
+    county: "Maricopa, AZ",
+    caseNumber: "CV2024-091822",
+    originalOwner: "Jonathan & Sarah Miller",
+    propertyAddress: "7281 W Cactus Wren Dr, Glendale, AZ 85303",
+    saleDate: format(subDays(new Date(), 2), "yyyy-MM-dd"),
+    saleAmount: 425000,
+    openingBid: 310000,
+    estimatedOverage: 115000,
+    status: "New",
+    probability: "High",
+  },
+  {
+    id: "OV-2024-002",
+    county: "Harris, TX",
+    caseNumber: "2024-11293",
+    originalOwner: "Estates of Robert V. Vance",
+    propertyAddress: "12902 High Star Dr, Houston, TX 77072",
+    saleDate: format(subDays(new Date(), 5), "yyyy-MM-dd"),
+    saleAmount: 280000,
+    openingBid: 195000,
+    estimatedOverage: 85000,
+    status: "New",
+    probability: "Medium",
+  },
+  {
+    id: "OV-2024-003",
+    county: "Miami-Dade, FL",
+    caseNumber: "2023-028192-CA",
+    originalOwner: "Elena Rodriguez",
+    propertyAddress: "8820 SW 132nd Ct, Miami, FL 33186",
+    saleDate: format(subDays(new Date(), 12), "yyyy-MM-dd"),
+    saleAmount: 650000,
+    openingBid: 410000,
+    estimatedOverage: 240000,
+    status: "Processing",
+    probability: "High",
+  },
+  {
+    id: "OV-2024-004",
+    county: "Cook, IL",
+    caseNumber: "24-CH-01928",
+    originalOwner: "Midwest Holdings LLC",
+    propertyAddress: "5521 S Hyde Park Blvd, Chicago, IL 60637",
+    saleDate: format(subDays(new Date(), 1), "yyyy-MM-dd"),
+    saleAmount: 890000,
+    openingBid: 850000,
+    estimatedOverage: 40000,
+    status: "New",
+    probability: "Low",
+  },
+  {
+    id: "OV-2024-005",
+    county: "Maricopa, AZ",
+    caseNumber: "CV2024-092111",
+    originalOwner: "Thomas K. Anderson",
+    propertyAddress: "1522 E Southern Ave, Tempe, AZ 85282",
+    saleDate: format(subDays(new Date(), 15), "yyyy-MM-dd"),
+    saleAmount: 355000,
+    openingBid: 290000,
+    estimatedOverage: 65000,
+    status: "Processing",
+    probability: "Medium",
+  },
+  {
+    id: "OV-2024-006",
+    county: "Los Angeles, CA",
+    caseNumber: "24STCV09123",
+    originalOwner: "Beverly Hills Trust",
+    propertyAddress: "1421 N Sierra Bonita Ave, Los Angeles, CA 90046",
+    saleDate: format(subDays(new Date(), 3), "yyyy-MM-dd"),
+    saleAmount: 1850000,
+    openingBid: 1200000,
+    estimatedOverage: 650000,
+    status: "New",
+    probability: "High",
+  },
+  {
+    id: "OV-2024-007",
+    county: "Clark, NV",
+    caseNumber: "A-24-889122-C",
+    originalOwner: "Silver State Investments",
+    propertyAddress: "8200 W Charleston Blvd, Las Vegas, NV 89117",
+    saleDate: format(subDays(new Date(), 20), "yyyy-MM-dd"),
+    saleAmount: 420000,
+    openingBid: 415000,
+    estimatedOverage: 5000,
+    status: "Uncollectible",
+    probability: "Low",
+  },
+  {
+    id: "OV-2024-008",
+    county: "Harris, TX",
+    caseNumber: "2024-22918",
+    originalOwner: "Maria Gonzales",
+    propertyAddress: "4502 Rusk St, Houston, TX 77023",
+    saleDate: format(subDays(new Date(), 4), "yyyy-MM-dd"),
+    saleAmount: 310000,
+    openingBid: 210000,
+    estimatedOverage: 100000,
+    status: "New",
+    probability: "High",
+  },
+  {
+    id: "OV-2024-009",
+    county: "Wayne, MI",
+    caseNumber: "23-011928-CH",
+    originalOwner: "Detroit Revitalization Grp",
+    propertyAddress: "1200 Woodward Ave, Detroit, MI 48226",
+    saleDate: format(subDays(new Date(), 8), "yyyy-MM-dd"),
+    saleAmount: 150000,
+    openingBid: 125000,
+    estimatedOverage: 25000,
+    status: "New",
+    probability: "Low",
+  },
+  {
+    id: "OV-2024-010",
+    county: "Fulton, GA",
+    caseNumber: "2024CV391822",
+    originalOwner: "James & Emily Carter",
+    propertyAddress: "890 Peachtree St NE, Atlanta, GA 30309",
+    saleDate: format(subDays(new Date(), 6), "yyyy-MM-dd"),
+    saleAmount: 550000,
+    openingBid: 380000,
+    estimatedOverage: 170000,
+    status: "New",
+    probability: "High",
+  },
+];
